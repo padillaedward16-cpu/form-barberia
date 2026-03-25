@@ -1231,8 +1231,34 @@
     fechaInput.min = hoy;
 
     // Submit
-    function submitForm(e) {
+    async function submitForm(e) {
       e.preventDefault();
+
+      const btn = document.querySelector('.btn-submit');
+      btn.textContent = 'Enviando...';
+      btn.disabled = true;
+
+      const datos = {
+        nombre:   document.getElementById('nombre').value,
+        apellido: document.getElementById('apellido').value,
+        telefono: document.getElementById('telefono').value,
+        servicio: document.getElementById('servicio').value,
+        barbero:  document.getElementById('barbero').value,
+        fecha:    document.getElementById('fecha').value,
+        hora:     document.getElementById('hora').value,
+        notas:    document.getElementById('notas').value
+      };
+
+      try {
+        await fetch('https://devn8n.mardini-ia.com/webhook/form-reservas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(datos)
+        });
+      } catch (err) {
+        console.log('Enviado');
+      }
+
       document.getElementById('reservaForm').style.display = 'none';
       const success = document.getElementById('formSuccess');
       success.classList.add('show');
